@@ -45,7 +45,7 @@ function decodeCursor(cursor, sort) {
 }
 
 export async function connectStore(uri, dbName = 'ripple_social') {
-  const client = new MongoClient(uri, { serverSelectionTimeoutMS: 10000 });
+  const client = new MongoClient(uri, { serverSelectionTimeoutMS: 10000, connectTimeoutMS: 10000, maxPoolSize: 5 });
   try {
     await client.connect();
     const db = client.db(dbName);

@@ -70,6 +70,7 @@ export function createApp(store, { jwtSecret, origins = ['http://localhost:5173'
     req.user = safeUser(user);
     next();
   }
+  app.get('/', (_req, res) => res.json({ status: 'ok', service: 'ripple-social-api', health: '/api/health' }));
   app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
   app.post('/api/auth/signup', authLimiter, async (req, res) => {
     const { username, email, password } = req.body || {};
